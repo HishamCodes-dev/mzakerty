@@ -1,6 +1,5 @@
 import '../models.dart';
 
-/// All study statistics, computed from the session list and a "now".
 class StudyStats {
   const StudyStats(this.sessions, this.now);
 
@@ -9,7 +8,6 @@ class StudyStats {
 
   static DateTime dayStart(DateTime t) => DateTime(t.year, t.month, t.day);
 
-  /// Sunday-first start of the week containing [t].
   static DateTime weekStart(DateTime t) =>
       dayStart(t).subtract(Duration(days: t.weekday % 7));
 
@@ -20,8 +18,6 @@ class StudyStats {
     return _sumWhere((s) => !s.endedAt.isBefore(start));
   }
 
-  /// Consecutive days with at least one finished session. A day with no study
-  /// yet does not break the streak until it is over.
   int get streakDays {
     final days = <String>{
       for (final s in sessions) _key(s.endedAt),
@@ -39,7 +35,6 @@ class StudyStats {
     return streak;
   }
 
-  /// Minutes for each day of the current week, Sunday first.
   List<int> get weekBars {
     final start = weekStart(now);
     final bars = List<int>.filled(7, 0);

@@ -1,5 +1,3 @@
-/// Data model for مذاكرتي. Everything here is plain Dart so it can be
-/// serialised to a single JSON document (used for storage and for backups).
 library;
 
 const int kSchemaVersion = 1;
@@ -37,7 +35,6 @@ class Subject {
   Subject copy() => Subject(id: id, name: name);
 }
 
-/// A weekly lecture. [day] is 0 for Sunday through 6 for Saturday.
 class Lecture {
   Lecture({
     required this.id,
@@ -170,7 +167,6 @@ class Topic {
   );
 }
 
-/// One finished focus session.
 class StudySession {
   StudySession({
     required this.id,
@@ -214,7 +210,6 @@ class Settings {
   int leadMinutes;
   bool remindersOn;
 
-  /// 'system', 'light' or 'dark'.
   String themeMode;
   int focusMinutes;
   int breakMinutes;

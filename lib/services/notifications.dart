@@ -9,7 +9,6 @@ import '../format.dart';
 import '../models.dart';
 import 'reminders.dart';
 
-/// Weekly lecture reminders plus the timer-end notification.
 class NotificationService implements ReminderScheduler {
   NotificationService([FlutterLocalNotificationsPlugin? plugin])
     : _plugin = plugin ?? FlutterLocalNotificationsPlugin();
@@ -52,7 +51,6 @@ class NotificationService implements ReminderScheduler {
       final info = await FlutterTimezone.getLocalTimezone();
       tz.setLocalLocation(tz.getLocation(info.identifier));
     } catch (_) {
-      // Falls back to the default location; reminders still fire weekly.
     }
     await _plugin.initialize(
       settings: const InitializationSettings(
@@ -102,7 +100,6 @@ class NotificationService implements ReminderScheduler {
           matchDateTimeComponents: DateTimeComponents.dayOfWeekAndTime,
         );
       } catch (_) {
-        // One bad schedule must not stop the rest.
       }
     }
   }
@@ -133,7 +130,6 @@ class NotificationService implements ReminderScheduler {
     await _plugin.cancel(id: timerNotificationId);
   }
 
-  /// Next occurrence of [day] (0 = Sunday) at [minutesOfDay] in local time.
   static tz.TZDateTime nextWeekly({
     required int day,
     required int minutesOfDay,

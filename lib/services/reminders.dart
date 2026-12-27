@@ -1,7 +1,5 @@
 import '../models.dart';
 
-/// What the UI needs from the reminder layer. Kept abstract so tests and
-/// previews can run without platform plugins.
 abstract class ReminderScheduler {
   Future<void> init();
   Future<void> requestPermissions();

@@ -1,4 +1,3 @@
-/// A tiny indirection over "now" so timers and stats can be tested.
 abstract class Clock {
   const Clock();
   DateTime now();

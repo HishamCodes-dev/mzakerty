@@ -1,4 +1,3 @@
-/// Arabic display helpers. Weekday index 0 is Sunday, matching [Lecture.day].
 const List<String> kDayNames = [
   'الأحد',
   'الاتنين',
@@ -26,14 +25,12 @@ const List<String> kMonthNames = [
   'ديسمبر',
 ];
 
-/// Converts a [DateTime] weekday (Monday = 1 ... Sunday = 7) to our 0 = Sunday.
 int dayIndex(DateTime d) => d.weekday % 7;
 
 String dayName(int index) => kDayNames[index.clamp(0, 6)];
 
 String two(int v) => v.toString().padLeft(2, '0');
 
-/// 570 -> "9:30 ص".
 String timeLabel(int minutesOfDay) {
   final m = minutesOfDay.clamp(0, 1439);
   final h24 = m ~/ 60;
@@ -49,7 +46,6 @@ String dateLabel(DateTime d) =>
 
 String shortDate(DateTime d) => '${d.day} ${kMonthNames[d.month - 1]}';
 
-/// 95 -> "ساعة و35 دقيقة", 45 -> "45 دقيقة", 120 -> "ساعتين".
 String minutesLabel(int minutes) {
   if (minutes <= 0) return '0 دقيقة';
   final h = minutes ~/ 60;

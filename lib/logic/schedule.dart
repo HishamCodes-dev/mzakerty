@@ -1,7 +1,6 @@
 import '../format.dart';
 import '../models.dart';
 
-/// Finds the next lecture from [now] onwards (wrapping into next week).
 class NextLecture {
   const NextLecture(this.lecture, this.daysAhead);
 

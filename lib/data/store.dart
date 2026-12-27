@@ -6,8 +6,6 @@ import '../clock.dart';
 import '../models.dart';
 import 'storage.dart';
 
-/// Holds the whole app state, persists it as one JSON document, and offers
-/// undo-friendly deletes (each delete returns what it removed and where).
 class AppStore extends ChangeNotifier {
   AppStore({required this.storage, this.clock = const SystemClock()});
 
@@ -55,7 +53,6 @@ class AppStore extends ChangeNotifier {
 
   Subject? subjectById(String? id) => data.subjectById(id);
 
-  // ---- lectures -----------------------------------------------------------
 
   Future<Lecture> saveLecture(Lecture lecture) async {
     final index = data.lectures.indexWhere((l) => l.id == lecture.id);
@@ -89,7 +86,6 @@ class AppStore extends ChangeNotifier {
     _save();
   }
 
-  // ---- tasks --------------------------------------------------------------
 
   Future<Task> saveTask(Task task) async {
     final index = data.tasks.indexWhere((t) => t.id == task.id);
@@ -125,7 +121,6 @@ class AppStore extends ChangeNotifier {
     _save();
   }
 
-  // ---- topics -------------------------------------------------------------
 
   Future<Topic> saveTopic(Topic topic) async {
     final index = data.topics.indexWhere((t) => t.id == topic.id);
@@ -158,7 +153,6 @@ class AppStore extends ChangeNotifier {
     _save();
   }
 
-  // ---- sessions -----------------------------------------------------------
 
   Future<void> addSession({
     required int minutes,
@@ -177,7 +171,6 @@ class AppStore extends ChangeNotifier {
     await _save();
   }
 
-  // ---- settings & wholesale -------------------------------------------------
 
   Future<void> updateSettings(void Function(Settings s) change) async {
     change(data.settings);

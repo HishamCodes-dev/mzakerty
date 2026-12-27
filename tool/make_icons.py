@@ -49,7 +49,6 @@ def catmull(points, samples=14):
 def stroke(centre, widths, samples=14):
     """Closes a variable-width brush stroke into one contour."""
     pts = catmull(centre, samples)
-    # widths along the original control points, resampled by arc length
     n = len(pts)
     left, right = [], []
     for i, (x, y) in enumerate(pts):
@@ -68,7 +67,6 @@ def stroke(centre, widths, samples=14):
         w = widths[lo] + (widths[hi] - widths[lo]) * (idx - lo)
         left.append((x + nx * w, y + ny * w))
         right.append((x - nx * w, y - ny * w))
-    # round the tip: half a circle from the left edge round to the right edge
     tip = pts[-1]
     tip_w = widths[-1]
     dx, dy = pts[-1][0] - pts[-2][0], pts[-1][1] - pts[-2][1]
@@ -79,7 +77,6 @@ def stroke(centre, widths, samples=14):
     for k in range(1, 12):
         a = ang0 - math.pi * k / 12
         arc.append((tip[0] + tip_w * math.cos(a), tip[1] + tip_w * math.sin(a)))
-    # round the start the same way, sweeping backwards through the tail
     start = pts[0]
     start_w = widths[0]
     dx0, dy0 = pts[0][0] - pts[1][0], pts[0][1] - pts[1][1]
@@ -93,12 +90,10 @@ def stroke(centre, widths, samples=14):
     return cap + left + arc + list(reversed(right))
 
 
-# The letter: a round head with its counter, and a tail that hangs from the
-# head's left side, drops, then sweeps right and ends with a soft hook.
 HEAD_CX, HEAD_CY = 600.0, 706.0
 CONTOURS = [
-    circle(HEAD_CX, HEAD_CY, 200, cw=True),          # head, outer edge
-    circle(HEAD_CX, HEAD_CY, 100, cw=False),         # counter
+    circle(HEAD_CX, HEAD_CY, 200, cw=True),
+    circle(HEAD_CX, HEAD_CY, 100, cw=False),
     stroke(
         [(506, 600), (466, 430), (436, 310), (472, 206), (582, 152), (668, 170)],
         [94, 92, 88, 80, 62, 44],
@@ -197,7 +192,7 @@ def vector(viewport, height_frac, color='#FFFFFFFF'):
 '''
 
 
-from PIL import ImageDraw  # noqa: E402  (used by draw)
+from PIL import ImageDraw
 
 DENSITIES = {'mdpi': 48, 'hdpi': 72, 'xhdpi': 96, 'xxhdpi': 144, 'xxxhdpi': 192}
 for name, px in DENSITIES.items():
@@ -232,7 +227,6 @@ sheet.alpha_composite(draw(96, 0.52, bg=TEAL, rounded=0.20), (240, 112))
 sheet.alpha_composite(draw(48, 0.52, bg=TEAL, rounded=0.20), (356, 136))
 sheet.alpha_composite(draw(48, 0.48, bg=TEAL, circle_bg=True), (424, 136))
 sheet.alpha_composite(draw(192, 0.46, bg=TEAL, circle_bg=True), (492, 64))
-# one silhouette only, at its real 24 dp size, inside a dark status-bar strip
 strip = Image.new('RGBA', (150, 64), (32, 36, 40, 255))
 sheet.alpha_composite(strip, (700, 128))
 sheet.alpha_composite(draw(24, 0.70), (763, 148))

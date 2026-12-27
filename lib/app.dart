@@ -98,7 +98,6 @@ class _MzakertyAppState extends State<MzakertyApp> {
   }
 }
 
-/// Exposed for tests: a ready-to-render app around an in-memory store.
 Widget buildTestApp({
   required AppStore store,
   ReminderScheduler? scheduler,
@@ -109,5 +108,4 @@ Widget buildTestApp({
   clock: clock,
 );
 
-/// Convenience used by main() and tests.
 AppData emptyData() => AppData();

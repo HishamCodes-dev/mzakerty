@@ -16,7 +16,6 @@ Future<void> loadCairo() async {
   }
   await loader.load();
 
-  // The test renderer has no Material Icons font unless we hand it one.
   const iconPath =
       '/tmp/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf';
   final iconFile = File(iconPath);
@@ -28,7 +27,7 @@ Future<void> loadCairo() async {
   }
 }
 
-final fixedNow = DateTime(2026, 12, 24, 10, 30); // Thursday
+final fixedNow = DateTime(2026, 12, 24, 10, 30);
 
 AppData fullData() => AppData(
   subjects: [

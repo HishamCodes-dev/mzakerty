@@ -9,7 +9,6 @@ class BackupException implements Exception {
   String toString() => message;
 }
 
-/// What a backup file contains, shown to the user before restoring.
 class BackupPreview {
   const BackupPreview({
     required this.schemaVersion,

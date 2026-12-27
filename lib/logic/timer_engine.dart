@@ -2,8 +2,6 @@ import '../clock.dart';
 
 enum TimerPhase { focus, rest }
 
-/// Focus/break timer whose remaining time is always derived from the wall
-/// clock, so leaving the screen (or the app) never makes it drift.
 class TimerEngine {
   TimerEngine({
     required this.clock,
@@ -67,14 +65,12 @@ class TimerEngine {
     _remaining = total;
   }
 
-  /// Replaces the durations while the timer is idle.
   void setDurations({Duration? focus, Duration? rest}) {
     if (focus != null) this.focus = focus;
     if (rest != null) this.rest = rest;
     if (!running) _remaining = total;
   }
 
-  /// Call on every tick. Returns the phase that just finished, if any.
   TimerPhase? tick() {
     if (!running) return null;
     if (remaining > Duration.zero) return null;

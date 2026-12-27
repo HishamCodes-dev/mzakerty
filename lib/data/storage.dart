@@ -2,7 +2,6 @@ import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
 
-/// Where the app keeps its single JSON document.
 abstract class DataStorage {
   Future<String?> read();
   Future<void> write(String contents);
@@ -47,7 +46,6 @@ class FileStorage implements DataStorage {
     try {
       if (await file.exists()) await file.delete();
     } catch (_) {
-      // Nothing to clear.
     }
   }
 }

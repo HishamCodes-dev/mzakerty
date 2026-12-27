@@ -11,7 +11,7 @@ StudySession session(DateTime at, int minutes, [String? subject]) =>
     );
 
 void main() {
-  final now = DateTime(2026, 12, 24, 18, 30); // Thursday
+  final now = DateTime(2026, 12, 24, 18, 30);
 
   test('counts minutes studied today only', () {
     final stats = StudyStats([
@@ -24,10 +24,10 @@ void main() {
 
   test('week starts on Sunday and sums only this week', () {
     final stats = StudyStats([
-      session(DateTime(2026, 12, 20, 10), 10, 'a'), // Sunday, this week
+      session(DateTime(2026, 12, 20, 10), 10, 'a'),
       session(DateTime(2026, 12, 23, 10), 20, 'a'),
       session(DateTime(2026, 12, 24, 10), 30, 'a'),
-      session(DateTime(2026, 12, 19, 10), 40, 'a'), // last week
+      session(DateTime(2026, 12, 19, 10), 40, 'a'),
     ], now);
     expect(StudyStats.weekStart(now), DateTime(2026, 12, 20));
     expect(stats.minutesThisWeek, 60);
