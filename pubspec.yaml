@@ -1,0 +1,36 @@
+name: mzakerty
+description: "مذاكرتي — متابعة المحاضرات والمهام والتقدم."
+publish_to: 'none'
+version: 1.2.0+2003
+
+environment:
+  sdk: ^3.14.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.14.0
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
+  path_provider: ^2.1.7
+  file_picker: ^13.6.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: Cairo
+      fonts:
+        - asset: assets/fonts/Cairo-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Cairo-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Cairo-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Cairo-Black.ttf
+          weight: 900
